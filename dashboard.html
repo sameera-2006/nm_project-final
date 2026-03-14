@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Altoro Mutual - Dashboard{% endblock %}
+{% block content %}
+
+<main class="main-content">
+  <div class="container">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div>
+        <h2>Welcome back, {{ name }}! 👋</h2>
+        <p>Here's a summary of your Altoro Mutual accounts.</p>
+      </div>
+      <div class="account-badge">Account: {{ user.account_number }}</div>
+    </div>
+
+    <!-- Account Cards -->
+    <div class="account-cards">
+      <div class="acc-card blue">
+        <div class="acc-label">Checking Balance</div>
+        <div class="acc-amount">${{ "%.2f"|format(user.balance) }}</div>
+        <a href="/balance" class="acc-link">View Details →</a>
+      </div>
+      <div class="acc-card green">
+        <div class="acc-label">Savings Balance</div>
+        <div class="acc-amount">${{ "%.2f"|format(user.savings) }}</div>
+        <a href="/balance" class="acc-link">View Details →</a>
+      </div>
+      <div class="acc-card gold">
+        <div class="acc-label">Total Assets</div>
+        <div class="acc-amount">${{ "%.2f"|format(user.balance + user.savings) }}</div>
+        <a href="/balance" class="acc-link">View Details →</a>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-actions">
+      <a href="/balance" class="qa-btn">📊 View Balance</a>
+      <a href="#" class="qa-btn">💸 Transfer Funds</a>
+      <a href="#" class="qa-btn">📄 Pay Bills</a>
+      <a href="#" class="qa-btn">📬 Statements</a>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="section-title">Recent Transactions</div>
+    <table class="txn-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for txn in user.transactions %}
+        <tr>
+          <td>{{ txn.date }}</td>
+          <td>{{ txn.description }}</td>
+          <td class="{{ 'credit' if txn.type == 'credit' else 'debit' }}">
+            {{ '+' if txn.type == 'credit' else '' }}${{ "%.2f"|format(txn.amount|abs) }}
+          </td>
+          <td><span class="badge {{ txn.type }}">{{ txn.type|capitalize }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </div>
+</main>
+
+<style>
+  .welcome-banner { background:linear-gradient(135deg,#003366,#0055a5); color:#fff; border-radius:6px; padding:28px 28px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .welcome-banner h2 { font-family:'Merriweather',serif; font-size:22px; margin-bottom:6px; }
+  .welcome-banner p { color:#c8ddf5; font-size:14px; }
+  .account-badge { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); padding:8px 18px; border-radius:20px; font-size:13px; font-weight:600; }
+  .account-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:28px; }
+  .acc-card { border-radius:6px; padding:22px 20px; color:#fff; }
+  .acc-card.blue { background:linear-gradient(135deg,#0055a5,#0077cc); }
+  .acc-card.green { background:linear-gradient(135deg,#276749,#38a169); }
+  .acc-card.gold { background:linear-gradient(135deg,#b7791f,#cc9900); }
+  .acc-label { font-size:12px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; opacity:0.85; margin-bottom:8px; }
+  .acc-amount { font-family:'Merriweather',serif; font-size:26px; font-weight:700; margin-bottom:12px; }
+  .acc-link { font-size:12px; color:rgba(255,255,255,0.8); text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.4); }
+  .acc-link:hover { color:#fff; }
+  .section-title { font-family:'Merriweather',serif; font-size:16px; font-weight:700; color:#003366; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid #e8f0fa; }
+  .quick-actions { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
+  .qa-btn { background:#fff; border:1px solid #d0d8e4; border-radius:4px; padding:12px 20px; font-size:13px; font-weight:600; color:#003366; text-decoration:none; transition:all 0.2s; }
+  .qa-btn:hover { background:#e8f0fa; border-color:#0055a5; color:#0055a5; text-decoration:none; }
+  .txn-table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #d0d8e4; border-radius:4px; overflow:hidden; margin-bottom:32px; }
+  .txn-table th { background:#003366; color:#fff; padding:11px 14px; font-size:12px; text-align:left; letter-spacing:0.5px; }
+  .txn-table td { padding:11px 14px; font-size:13px; border-bottom:1px solid #eef0f4; }
+  .txn-table tr:last-child td { border-bottom:none; }
+  .txn-table tr:hover td { background:#f4f8ff; }
+  td.credit { color:#276749; font-weight:700; }
+  td.debit { color:#c53030; font-weight:700; }
+  .badge { padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .badge.credit { background:#e8f5e9; color:#276749; }
+  .badge.debit { background:#fde8e8; color:#c53030; }
+  @media(max-width:700px){ .account-cards{grid-template-columns:1fr;} .welcome-banner{flex-direction:column;} }
+</style>
+
+{% endblock %}

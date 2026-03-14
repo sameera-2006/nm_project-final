@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Altoro Mutual - Account Balance{% endblock %}
+{% block content %}
+
+<main class="main-content">
+  <div class="container">
+
+    <div class="page-header">
+      <h2>Account Balance</h2>
+      <p>Account Number: <strong>{{ user.account_number }}</strong> &nbsp;|&nbsp; Account Holder: <strong>{{ name }}</strong></p>
+    </div>
+
+    <!-- Balance Summary -->
+    <div class="balance-summary">
+      <div class="bal-row">
+        <div class="bal-info">
+          <div class="bal-type">🏦 Checking Account</div>
+          <div class="bal-num">{{ user.account_number }}-CHK</div>
+        </div>
+        <div class="bal-amount checking">${{ "%.2f"|format(user.balance) }}</div>
+      </div>
+      <div class="bal-row">
+        <div class="bal-info">
+          <div class="bal-type">💰 Savings Account</div>
+          <div class="bal-num">{{ user.account_number }}-SAV</div>
+        </div>
+        <div class="bal-amount savings">${{ "%.2f"|format(user.savings) }}</div>
+      </div>
+      <div class="bal-row total-row">
+        <div class="bal-info">
+          <div class="bal-type">📊 Total Balance</div>
+        </div>
+        <div class="bal-amount total">${{ "%.2f"|format(user.balance + user.savings) }}</div>
+      </div>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="section-title">Full Transaction History</div>
+    <table class="txn-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for txn in user.transactions %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ txn.date }}</td>
+          <td>{{ txn.description }}</td>
+          <td class="{{ 'credit' if txn.type == 'credit' else 'debit' }}">
+            {{ '+' if txn.type == 'credit' else '-' }}${{ "%.2f"|format(txn.amount|abs) }}
+          </td>
+          <td><span class="badge {{ txn.type }}">{{ txn.type|capitalize }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <a href="/dashboard" class="btn-primary">← Back to Dashboard</a>
+
+  </div>
+</main>
+
+<style>
+  .page-header { margin-bottom:24px; }
+  .page-header h2 { font-family:'Merriweather',serif; color:#003366; font-size:24px; margin-bottom:6px; }
+  .page-header p { font-size:13px; color:#666; }
+  .balance-summary { background:#fff; border:1px solid #d0d8e4; border-radius:6px; overflow:hidden; margin-bottom:28px; box-shadow:0 2px 8px rgba(0,40,100,0.06); }
+  .bal-row { display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-bottom:1px solid #eef0f4; }
+  .bal-row:last-child { border-bottom:none; }
+  .total-row { background:#f4f8ff; }
+  .bal-type { font-weight:700; font-size:14px; color:#003366; margin-bottom:4px; }
+  .bal-num { font-size:12px; color:#888; }
+  .bal-amount { font-family:'Merriweather',serif; font-size:22px; font-weight:700; }
+  .bal-amount.checking { color:#0055a5; }
+  .bal-amount.savings { color:#276749; }
+  .bal-amount.total { color:#003366; font-size:26px; }
+  .section-title { font-family:'Merriweather',serif; font-size:16px; font-weight:700; color:#003366; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid #e8f0fa; }
+  .txn-table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #d0d8e4; border-radius:4px; overflow:hidden; margin-bottom:24px; }
+  .txn-table th { background:#003366; color:#fff; padding:11px 14px; font-size:12px; text-align:left; }
+  .txn-table td { padding:11px 14px; font-size:13px; border-bottom:1px solid #eef0f4; }
+  .txn-table tr:last-child td { border-bottom:none; }
+  .txn-table tr:hover td { background:#f4f8ff; }
+  td.credit { color:#276749; font-weight:700; }
+  td.debit { color:#c53030; font-weight:700; }
+  .badge { padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .badge.credit { background:#e8f5e9; color:#276749; }
+  .badge.debit { background:#fde8e8; color:#c53030; }
+</style>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Altoro Mutual{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <style>
+    .alert-error { background:#fde8e8; border:1px solid #e53e3e; color:#c53030; padding:10px 16px; border-radius:4px; margin-bottom:16px; font-size:13px; }
+    .alert-success { background:#e8f5e9; border:1px solid #38a169; color:#276749; padding:10px 16px; border-radius:4px; margin-bottom:16px; font-size:13px; }
+    .user-bar { background:#e8f0fa; border-bottom:1px solid #d0d8e4; padding:7px 0; font-size:13px; color:#003366; }
+    .user-bar .container { display:flex; justify-content:space-between; align-items:center; }
+    .user-bar a { color:#0055a5; font-weight:600; }
+    .user-bar a:hover { color:#003366; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-logo">
+      <span class="logo-text">Altoro Mutual</span>
+    </div>
+    <div class="topbar-links">
+      {% if session.username %}
+        <a href="/logout">Sign Out</a>
+        <span class="sep">|</span>
+        <a href="/dashboard">My Account</a>
+      {% else %}
+        <a href="/login">Sign In</a>
+      {% endif %}
+      <span class="sep">|</span>
+      <a href="/">Home</a>
+    </div>
+  </div>
+</div>
+
+{% if session.username %}
+<div class="user-bar">
+  <div class="container">
+    <span>Welcome, <strong>{{ session.name }}</strong></span>
+    <span>
+      <a href="/dashboard">Dashboard</a> &nbsp;|&nbsp;
+      <a href="/balance">Account Balance</a> &nbsp;|&nbsp;
+      <a href="/logout">Logout</a>
+    </span>
+  </div>
+</div>
+{% endif %}
+
+<nav class="mainnav">
+  <div class="container mainnav-inner">
+    <div class="secure-login">&#128274; Secure Login</div>
+    <ul class="nav-links">
+      <li class="has-dropdown">
+        <a href="#">PERSONAL ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Deposit Products</a></li>
+          <li><a href="#">Checking</a></li>
+          <li><a href="#">Loan Products</a></li>
+          <li><a href="#">Cards</a></li>
+          <li><a href="#">Investments &amp; Insurance</a></li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <a href="#">SMALL BUSINESS ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Deposit Products</a></li>
+          <li><a href="#">Lending Services</a></li>
+          <li><a href="#">Cards</a></li>
+          <li><a href="#">Retirement</a></li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <a href="#">INSIDE ALTORO MUTUAL ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+  <div class="container footer-links">
+    <a href="#">Privacy Policy</a>
+    <span class="sep">|</span>
+    <a href="#">Security Statement</a>
+    <span class="sep">|</span>
+    <a href="#">Contact Us</a>
+  </div>
+  <div class="container footer-copy">
+    <p>&copy; 2026 Altoro Mutual, Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>
